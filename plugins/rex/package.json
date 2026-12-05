@@ -1,0 +1,50 @@
+{
+  "name": "@dnunez24/rex-omp-plugin",
+  "version": "0.1.0",
+  "description": "Oh My Pi extension that integrates the Rex terminal app at session start",
+  "keywords": [
+    "extension",
+    "oh-my-pi",
+    "omp",
+    "rex",
+    "terminal"
+  ],
+  "homepage": "https://github.com/dnunez24/omp-plugins#rex",
+  "bugs": {
+    "url": "https://github.com/dnunez24/omp-plugins/issues"
+  },
+  "license": "MIT",
+  "author": "Dave Nuñez",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dnunez24/omp-plugins.git",
+    "directory": "plugins/rex"
+  },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/main.ts",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "vp test",
+    "check": "vp check",
+    "prepublishOnly": "vp check && vp test"
+  },
+  "devDependencies": {
+    "@oh-my-pi/pi-coding-agent": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "omp": {
+    "extensions": [
+      "./src/main.ts"
+    ]
+  }
+}

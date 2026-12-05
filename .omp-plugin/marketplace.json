@@ -1,0 +1,20 @@
+{
+  "name": "dnunez24-omp-plugins",
+  "owner": { "name": "Dave Nuñez" },
+  "metadata": {
+    "description": "Plugins for Oh My Pi",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "rex",
+      "description": "Integrates Oh My Pi with the Rex terminal app",
+      "version": "0.1.0",
+      "source": "./plugins/rex",
+      "license": "MIT",
+      "author": { "name": "Dave Nuñez" },
+      "repository": "https://github.com/dnunez24/omp-plugins",
+      "keywords": ["oh-my-pi", "omp", "extension", "rex", "terminal"]
+    }
+  ]
+}
