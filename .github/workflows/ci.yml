@@ -5,11 +5,21 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   gate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: voidzero-dev/setup-vp@0072dab61af1caed438a55cb90c8d6dc0dfa09ce # v1.22.0
       - run: vp install
       - run: vp check
@@ -17,10 +27,11 @@ jobs:
       - name: Pack plugin tarball and assert contents
         working-directory: plugins/rex
         run: |
-          pnpm pack
-          mkdir -p /tmp/rex-pack
-          tar -xzf dnunez24-rex-omp-plugin-*.tgz -C /tmp/rex-pack
-          test -f /tmp/rex-pack/package/LICENSE
-          test -f /tmp/rex-pack/package/README.md
-          test -f /tmp/rex-pack/package/src/main.ts
-          test -f /tmp/rex-pack/package/package.json
+          vp pm pack
+          mkdir -p "$RUNNER_TEMP/rex-pack"
+          tar -xzf dnunez24-rex-omp-plugin-*.tgz -C "$RUNNER_TEMP/rex-pack"
+          test -f "$RUNNER_TEMP/rex-pack/package/LICENSE"
+          test -f "$RUNNER_TEMP/rex-pack/package/README.md"
+          test -f "$RUNNER_TEMP/rex-pack/package/src/main.ts"
+          test -f "$RUNNER_TEMP/rex-pack/package/package.json"
+          test ! -e "$RUNNER_TEMP/rex-pack/package/tests"

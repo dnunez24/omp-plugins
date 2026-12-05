@@ -32,3 +32,6 @@ dist-ssr
 # AI agent worktrees
 .claude/worktrees/
 *.tgz
+
+# Local editor settings
+.zed/

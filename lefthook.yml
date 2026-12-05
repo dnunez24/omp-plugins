@@ -1,7 +1,7 @@
 pre-commit:
   commands:
     check:
-      glob: "*.ts"
+      glob: "*.{ts,js,mjs,json,jsonc,md,yml,yaml}"
       run: vp check --fix {staged_files}
       stage_fixed: true
 
