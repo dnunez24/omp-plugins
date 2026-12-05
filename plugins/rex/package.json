@@ -9,7 +9,7 @@
     "rex",
     "terminal"
   ],
-  "homepage": "https://github.com/dnunez24/omp-plugins#rex",
+  "homepage": "https://github.com/dnunez24/omp-plugins/tree/main/plugins/rex#readme",
   "bugs": {
     "url": "https://github.com/dnunez24/omp-plugins/issues"
   },
@@ -43,6 +43,11 @@
     "vite-plus": "catalog:"
   },
   "omp": {
+    "extensions": [
+      "./src/main.ts"
+    ]
+  },
+  "pi": {
     "extensions": [
       "./src/main.ts"
     ]

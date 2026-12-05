@@ -87,12 +87,6 @@ async function runExtension(
 }
 
 describe("rex extension", () => {
-  it("registers a session_start handler on the extension API", () => {
-    const harness = createHarness();
-    extension(harness.pi);
-    expect(() => harness.trigger("tui")).not.toThrow();
-  });
-
   it("passes Rex guidance to the next turn of an interactive session", async () => {
     const harness = createHarness();
     extension(harness.pi);
@@ -108,7 +102,7 @@ describe("rex extension", () => {
     expect(harness.sendMessage).toHaveBeenCalledWith(
       {
         customType: REX_MESSAGE_TYPE,
-        attribution: "agent",
+        display: false,
         content: "Rex guidance for agents",
       },
       { deliverAs: "nextTurn" },
@@ -163,12 +157,6 @@ describe("rex extension", () => {
     expect(harness.sendMessage).not.toHaveBeenCalled();
   });
 
-  it("registers a session_compact handler on the extension API", () => {
-    const harness = createHarness();
-    extension(harness.pi);
-    expect(() => harness.trigger("tui", "session_compact")).not.toThrow();
-  });
-
   it("re-sends guidance on compaction", async () => {
     const harness = createHarness();
     extension(harness.pi);
@@ -184,7 +172,7 @@ describe("rex extension", () => {
     expect(harness.sendMessage).toHaveBeenCalledWith(
       {
         customType: REX_MESSAGE_TYPE,
-        attribution: "agent",
+        display: false,
         content: "Rex guidance for agents",
       },
       { deliverAs: "nextTurn" },

@@ -7,12 +7,7 @@ export const REX_MESSAGE_TYPE = "com.superlogical.rex";
 export const REX_TIMEOUT_MS = 500;
 
 /** Arguments for the Rex CLI. They print the guidance that Rex gives agents at session start. */
-export const REX_SESSION_START_ARGS = [
-  "__internal",
-  "session-start",
-  "--agent",
-  "omp",
-] as const;
+export const REX_SESSION_START_ARGS = ["__internal", "session-start"] as const;
 
 /**
  * Sends the Rex guidance to the next turn. Does nothing outside a Rex pane, when the Rex
@@ -42,7 +37,7 @@ async function sendRexGuidance(
   }
 
   pi.sendMessage(
-    { customType: REX_MESSAGE_TYPE, attribution: "agent", content: guidance },
+    { customType: REX_MESSAGE_TYPE, content: guidance, display: false },
     { deliverAs: "nextTurn" },
   );
 }

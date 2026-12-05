@@ -1,39 +1,45 @@
 # Rex Oh My Pi Extension
 
-Integrates Oh My Pi with the Rex terminal app.
+Integrates Oh My Pi (and vanilla [Pi](https://pi.dev)) with the [Rex](https://www.superlogical.com/rex) terminal app.
 
-At the start of each interactive (`tui`) session, the extension runs:
+At the start of each interactive (`tui`) session, and again after each compaction, the extension runs:
 
+```sh
+rex __internal session-start
 ```
-rex __internal session-start --agent omp
-```
 
-and, when the CLI prints guidance (exit 0, non-empty stdout), queues it as
+When the CLI prints guidance (exit 0, non-empty stdout), the extension queues it as
 hidden context (`customType: com.superlogical.rex`) for the next model turn.
 
-The extension deliberately does nothing when:
+The extension does nothing when:
 
 - the session is not interactive (`ctx.mode !== "tui"`),
-- the Rex CLI cannot be started (not installed),
-- the CLI exits non-zero or prints no guidance.
+- the Rex CLI cannot start (not installed),
+- the CLI exits non-zero, times out, or prints no guidance.
 
-The call is bounded (`REX_TIMEOUT_MS = 500`) so a slow Rex server cannot stall session start.
+The call has a time limit (`REX_TIMEOUT_MS = 500`), so a slow Rex server cannot stall session start.
+
+## Security
+
+The extension runs the first `rex` executable on your `PATH` and gives its stdout to the
+model as context. Make sure `rex` on your `PATH` is the Rex CLI.
 
 ## Install
 
-The published artifact is `@dnunez24/rex-omp-plugin` (see `plugins/rex/package.json`).
+From the Oh My Pi plugin marketplace:
 
-Via the Oh My Pi plugin marketplace (`.omp-plugin/marketplace.json`), or by pointing
-Oh My Pi at this package (`"omp": { "extensions": ["./src/main.ts"] }` is already declared
-in `package.json`).
+```sh
+omp plugin marketplace add dnunez24/omp-plugins
+omp plugin install rex@dnunez24-omp-plugins
+```
 
 ## Development
 
-From the repository root (or this directory):
+From the repository root:
 
-```bash
+```sh
 vp install       # install dependencies
-vp check         # lint + type-check
+vp check         # format, lint, and type-check
 vp test          # run tests
 ```
 
