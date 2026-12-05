@@ -1,0 +1,11 @@
+pre-commit:
+  commands:
+    check:
+      glob: "*.ts"
+      run: vp check --fix {staged_files}
+      stage_fixed: true
+
+pre-push:
+  commands:
+    full:
+      run: vp check && vp test

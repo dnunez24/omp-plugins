@@ -1,0 +1,27 @@
+{
+  "name": "omp-plugins",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ready": "vp check && vp test",
+    "prepare": "lefthook install"
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "^0.2.0",
+    "@oh-my-pi/pi-coding-agent": "catalog:",
+    "lefthook": "^2.3.1",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "bun": ">=1.0.0",
+    "node": ">=22.18.0"
+  }
+}
