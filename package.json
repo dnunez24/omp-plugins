@@ -9,7 +9,7 @@
   "devDependencies": {
     "@cloudflare/oxlint-config": "^0.2.0",
     "@oh-my-pi/pi-coding-agent": "catalog:",
-    "lefthook": "^2.3.1",
+    "lefthook": "^2.3.2",
     "vite-plus": "catalog:"
   },
   "devEngines": {
